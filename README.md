@@ -3,7 +3,7 @@
 This repository provides artifacts for the Systematic Literature Review (SLR) titled: _LLMs for Model-driven Engineering: A Systematic Literature Review_.
 
 During the SLR, we have the following data and supporting artifacts available:
-* [`initial_search.csv`](data/initial_search.csv): This file contains the complete raw dataset obtained from the initial keyword search. It includes details of the 2,663 primary studies after removing duplicates across different databases.
+* [`initial_search.csv`](data/initial_search.csv): This file contains the complete raw dataset obtained from the initial keyword search. It includes details of the 2,663 records after removing duplicates across different databases.
 * [`final_selection.csv`](data/final_selection.csv): This file presents the final set of 235 selected primary studies, derived from keyword searching and snowballing. The file covers raw data used to produce the results reported in the manuscript for the proposed research questions.
 * [`index_reference.pdf`](data/index_reference.pdf): This file maps the IDs in `final_selection.csv` to the corresponding numbered references in the manuscript.
 
@@ -26,9 +26,8 @@ docker pull manzh/llm4mde-r:1.0
 docker run --rm -v "./outputs:/analysis/rcr/generated_files" manzh/llm4mde-r:1.0
 ```
 
-Wait for the analysis to finish successfully before copying the results. Use a
-new `outputs` directory to avoid nesting copied directories. No local R
-installation or image build is required. See the analysis guide for interactive
+All 39 generated figures and LaTeX tables are automatically 
+saved in the local `outputs` directory. See the analysis guide for interactive
 function calls and saving results directly to a mounted output directory.
 
 ## Citation
