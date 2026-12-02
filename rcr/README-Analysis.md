@@ -89,6 +89,13 @@ New-Item -ItemType Directory -Force outputs | Out-Null
 docker run --rm -it --mount "type=bind,source=${PWD}/outputs,target=/analysis/rcr/generated_files" manzh/llm4mde-r:1.0 R --vanilla
 ```
 
+For an extended dataset, use the following commands and replace `<CSV-path>` with the absolute path to the updated `final_selection.csv` on the host:
+
+```powershell
+New-Item -ItemType Directory -Force outputs | Out-Null
+docker run --rm -it --mount "type=bind,source=${PWD}/outputs,target=/analysis/rcr/generated_files" --mount "type=bind,source=<CSV-path>,target=/analysis/data/final_selection.csv,readonly" manzh/llm4mde-r:1.0 R --vanilla
+```
+
 **Windows Git Bash:**
 
 ```bash
@@ -96,14 +103,29 @@ mkdir -p outputs
 MSYS_NO_PATHCONV=1 docker run --rm -it --mount "type=bind,source=$(pwd -W)/outputs,target=/analysis/rcr/generated_files" manzh/llm4mde-r:1.0 R --vanilla
 ```
 
+For an extended dataset, use the following commands and replace `<CSV-path>` with the absolute path to the updated `final_selection.csv` on the host:
+
+```bash
+mkdir -p outputs
+MSYS_NO_PATHCONV=1 docker run --rm -it --mount "type=bind,source=$(pwd -W)/outputs,target=/analysis/rcr/generated_files" --mount "type=bind,source=<CSV-path>,target=/analysis/data/final_selection.csv,readonly" manzh/llm4mde-r:1.0 R --vanilla
+```
+
 `MSYS_NO_PATHCONV=1` prevents Git Bash from rewriting container paths. If your
-Git Bash terminal reports that it is not a TTY, run the command in PowerShell.
+Git Bash terminal reports that it is not a TTY, switch to PowerShell and use
+the Windows PowerShell commands above.
 
 **Linux/macOS:**
 
 ```sh
 mkdir -p outputs
 docker run --rm -it --mount "type=bind,source=$(pwd)/outputs,target=/analysis/rcr/generated_files" manzh/llm4mde-r:1.0 R --vanilla
+```
+
+For an extended dataset, use the following commands and replace `<CSV-path>` with the absolute path to the updated `final_selection.csv` on the host:
+
+```sh
+mkdir -p outputs
+docker run --rm -it --mount "type=bind,source=$(pwd)/outputs,target=/analysis/rcr/generated_files" --mount "type=bind,source=<CSV-path>,target=/analysis/data/final_selection.csv,readonly" manzh/llm4mde-r:1.0 R --vanilla
 ```
 
 **2. Load the script and run the analysis functions**
