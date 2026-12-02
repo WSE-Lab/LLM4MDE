@@ -26,7 +26,7 @@ docker pull manzh/llm4mde-r:1.0
 docker run --rm -v "./outputs:/analysis/rcr/generated_files" manzh/llm4mde-r:1.0
 ```
 
-All 39 generated figures and LaTeX table are automatically 
+All 39 generated figures and LaTeX tables are automatically 
 saved in the local `outputs` directory. See the analysis guide for interactive
 function calls and saving results directly to a mounted output directory.
 

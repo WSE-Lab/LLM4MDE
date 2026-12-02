@@ -27,6 +27,11 @@ Run the following command from the directory where the results should be saved:
 docker run --rm -v "./outputs:/analysis/rcr/generated_files" manzh/llm4mde-r:1.0
 ```
 
+All 39 generated figures and LaTeX tables are saved in the local `outputs` directory.
+
+The image contains the inputs and scripts from its publication date. Local edits
+do not change the image.
+
 For an extended dataset, use the following command and replace `<CSV-path>` with the absolute path to the updated `final_selection.csv` on the host:
 
 ```bash
@@ -35,16 +40,7 @@ docker run --rm -v "./outputs:/analysis/rcr/generated_files" --mount "type=bind,
 
 The additional read-only mount supplies the updated input CSV; the output-directory
 mount remains unchanged. The CSV must exist and retain the original column names
-and data format. On Windows, use a path such as `E:/data/final_selection.csv`.
-For Windows Git Bash, prefix either command with `MSYS_NO_PATHCONV=1` to prevent
-path conversion.
-
-
-All 39 generated figures and LaTeX tables are saved in the local `outputs` directory.
-
-
-The image contains the inputs and scripts from its publication date. Local edits
-do not change the image.
+and data format. 
 
 ## Running the Analysis with local R
 
