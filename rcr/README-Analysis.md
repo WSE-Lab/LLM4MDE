@@ -21,15 +21,26 @@ docker pull manzh/llm4mde-r:1.0
 
 **2. Run the analysis and save the results**
 
-Run these commands from the directory where you want to save the results.
-They work in PowerShell, Git Bash, and Linux/macOS shells without bind mounts:
+Run the following command from the directory where the results should be saved:
 
 ```bash
 docker run --rm -v "./outputs:/analysis/rcr/generated_files" manzh/llm4mde-r:1.0
 ```
 
-All 39 generated figures and LaTeX table are automatically 
-saved in the local `outputs` directory.
+For an extended dataset, use the following command and replace `<CSV-path>` with the absolute path to the updated `final_selection.csv` on the host:
+
+```bash
+docker run --rm -v "./outputs:/analysis/rcr/generated_files" --mount "type=bind,source=<CSV-path>,target=/analysis/data/final_selection.csv,readonly" manzh/llm4mde-r:1.0
+```
+
+The additional read-only mount supplies the updated input CSV; the output-directory
+mount remains unchanged. The CSV must exist and retain the original column names
+and data format. On Windows, use a path such as `E:/data/final_selection.csv`.
+For Windows Git Bash, prefix either command with `MSYS_NO_PATHCONV=1` to prevent
+path conversion.
+
+
+All 39 generated figures and LaTeX tables are saved in the local `outputs` directory.
 
 
 The image contains the inputs and scripts from its publication date. Local edits
